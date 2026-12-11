@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LostJungle" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/zoo_green</item>
+        <item name="colorPrimaryDark">@color/zoo_sky</item>
+        <item name="colorAccent">@color/zoo_green</item>
+        <item name="android:windowBackground">@color/zoo_sky</item>
+    </style>
+</resources>

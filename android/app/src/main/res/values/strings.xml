@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">The Lost Jungle</string>
+    <string name="load_error_title">Could not load the game</string>
+    <string name="load_error_message">Something went wrong loading the game. Please try again.</string>
+    <string name="retry">Retry</string>
+</resources>
