@@ -8,7 +8,9 @@ name: Build Lost Jungle
 # Mirrors the Magic Zoo build setup (JDK 17, Gradle 8.13, SDK 36).
 #
 # Required repo secrets (Settings -> Secrets and variables -> Actions):
-#   LOSTJUNGLE_KEYSTORE_BASE64    base64 of the release keystore
+#   LOSTJUNGLE_KEYSTORE_PASSPHRASE  passphrase for release.keystore.enc
+#     (the keystore is committed AES-256 encrypted as release.keystore.enc;
+#      the base64-secret route corrupted the value, Dec 11 2026)
 #   LOSTJUNGLE_KEYSTORE_PASSWORD  keystore password
 #   LOSTJUNGLE_KEY_ALIAS          key alias (lostjungle)
 #   LOSTJUNGLE_KEY_PASSWORD       key password
@@ -54,9 +56,11 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Decode release keystore
+      - name: Decrypt release keystore
         run: |
-          echo "${{ secrets.LOSTJUNGLE_KEYSTORE_BASE64 }}" | base64 -d > android/release.keystore
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+            -in release.keystore.enc -out android/release.keystore \
+            -pass pass:"${{ secrets.LOSTJUNGLE_KEYSTORE_PASSPHRASE }}"
 
       - name: Build signed release APK
         working-directory: android
